@@ -2,16 +2,16 @@
   <rect width="720" height="248" fill="#fbfaf7"/>
   <rect x="0.5" y="0.5" width="719" height="247" fill="none" stroke="#e3dfd5"/>
 
-  <text x="28" y="34" font-size="11" fill="#8a8578" letter-spacing="0.08em">CASE M10 — POST-CHECK MUTATION, NAIVE CONSUMER (POLICY A)</text>
+  <text x="28" y="34" font-size="11" fill="#8a8578" letter-spacing="0.08em">CASE M10: POST-CHECK MUTATION, NAIVE CONSUMER (POLICY A)</text>
 
   <text x="28" y="66" font-size="13" fill="#55524a">$ cp_verify config/ ivk/ request.bin y.bin proof.bin -id 79a5a2bc…</text>
   <text x="28" y="90" font-size="13" fill="#55524a">covered: r=60 e=64 tokens=61..63 y=yes</text>
-  <text x="28" y="114" font-size="14" font-weight="bold" fill="#2e5c34">YES<tspan font-weight="normal" font-size="12" fill="#8a8578">   exit 0 — the artifact checked out</tspan></text>
+  <text x="28" y="114" font-size="14" font-weight="bold" fill="#2e5c34">YES<tspan font-weight="normal" font-size="12" fill="#8a8578">   exit 0; the artifact checked out</tspan></text>
 
   <line x1="28" y1="136" x2="692" y2="136" stroke="#e3dfd5"/>
 
   <text x="28" y="164" font-size="13" fill="#55524a">consumer released: [336, 473, <tspan font-weight="bold" fill="#b3372e">23</tspan>, 199]<tspan fill="#b3372e">   ← never proved, delivered anyway</tspan></text>
   <text x="28" y="188" font-size="13" fill="#55524a">proved reply:      [336, 473, <tspan fill="#b3372e">346</tspan>, 199]</text>
 
-  <text x="28" y="226" font-size="11" fill="#8a8578">the YES was real. it just wasn't about the bytes the user read — 11 of 12 adversarial runs.</text>
+  <text x="28" y="226" font-size="11" fill="#8a8578">the YES was real. it just wasn't about the bytes the user read. 11 of 12 adversarial runs.</text>
 </svg>

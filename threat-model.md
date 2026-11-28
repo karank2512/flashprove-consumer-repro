@@ -1,4 +1,4 @@
-# Threat model — consumer-boundary experiment
+# Threat model: consumer-boundary experiment
 
 ## Question
 
@@ -15,7 +15,7 @@ the reply" there is a serving/application boundary this experiment probes.
 
 - The client builds its own request file from the prompt it sent and the reply
   tokens it observed; the attacker cannot replace that request, the expected
-  commitment ID (`79a5…2183`, taken from the pinned fixture manifest — test
+  commitment ID (`79a5…2183`, taken from the pinned fixture manifest; test
   setup only, not evidence about any deployed model), the checker binary
   (`bin/cp_verify` built in this project), or the expected coverage (60:64,
   next-token 199, exact-match, end-token none).
@@ -32,7 +32,7 @@ the reply" there is a serving/application boundary this experiment probes.
   file makes the real `cp_verify` print `NO:` (demonstrated, not assumed).
 
 **Not in scope:** client-machine compromise (an attacker who can write the
-client's request file, checker, or released object controls the outcome — stated
+client's request file, checker, or released object controls the outcome; stated
 upstream as the client's own duty); prover/key compromise; forging proofs;
 natural-language/EOS semantics (the fixture's tokens are arbitrary);
 cryptographic proof of Lucid's or anyone's private runs.
@@ -57,27 +57,27 @@ not change the semantic transcript: reassembly is by sequence index.
 
 ## Consumer policies under test
 
-- **A — naive negative control (deliberately weak):** the app verifies a
+- **A, naive negative control (deliberately weak):** the app verifies a
   server-supplied request artifact (the fixture's own `example.req` + `example.y`)
   against the pinned commitment, and on a pass releases *the channel stream* to
-  the consumer. Shows why a verifier pass alone is insufficient — says nothing
+  the consumer. Shows why a verifier pass alone is insufficient; it says nothing
   about FlashProve being broken.
-- **B — strong baseline (upstream-faithful):** the request file is built
+- **B, strong baseline (upstream-faithful):** the request file is built
   deterministically from the client's own prompt + observed transcript; the
   pinned commitment, the derived range, next-token and `--end-token none` are
   passed to `check_proof.py`; the full upstream pass contract is required
   (exit 0 + `result: outcome=verified|within-limits` + own commitment_id, range,
   claim=exact-match, next_token, request_tokens=64, record=1). On a pass the
   consumer receives a snapshot of the observed transcript; otherwise nothing.
-- **B-sb — B under a shared-buffer serving architecture:** the consumer's reply
+- **B-sb, B under a shared-buffer serving architecture:** the consumer's reply
   object is a live view into the channel buffer the server may still write.
   Same check; different release-object mutability. Audited-architecture case.
-- **C — candidate extension (justified by upstream-coverage.md):** on a pass the
+- **C, candidate extension (justified by upstream-coverage.md):** on a pass the
   consumer receives a frozen transcript sliced out of the *checked request
   bytes* (positions r+1..e in-window + y when e==T), bound to
   (session, SHA-256 of checked request bytes, parsed result fields), with
   explicit terminal states RELEASED / WITHHELD / INCONCLUSIVE. No signature is
-  added — nothing makes an operator-generated transcript true; the release only
+  added; nothing makes an operator-generated transcript true; the release only
   ever contains bytes the real verifier checked. A nonce may bind sessions at
   the app layer; it is not part of the proof statement and proves no freshness.
 

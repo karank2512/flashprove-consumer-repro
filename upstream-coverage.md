@@ -1,4 +1,4 @@
-# Upstream coverage map — FlashProve @ 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+# Upstream coverage map: FlashProve @ 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
 
 Purpose: map every case proposed for this experiment to what the pinned upstream
 already checks, documents or tests, so nothing here is claimed as new that is not.
@@ -11,7 +11,7 @@ Sources read in full: `docs/verifying.md`, `integrations/README.md`,
 `integrations/tests/test_false_files_with_cp_verify.py`,
 test names of `test_check_proof.py`, `test_ask_and_check.py`.
 
-## Already covered by upstream at this pin — do not re-claim
+## Already covered by upstream at this pin (do not re-claim)
 
 | Experiment case | Upstream coverage | Where |
 |---|---|---|
@@ -23,7 +23,7 @@ test names of `test_check_proof.py`, `test_ask_and_check.py`.
 | Request file built from client's own observed tokens | `ask_and_check.py` builds `request.bin` from `served["reply_token_ids"]`; fd-passed to checker | `ask_and_check.py` run()/check() |
 | Swap of the request file between write and check | fd-passing test | `test_ask_and_check.py::test_check_script_gets_the_right_request_even_if_request_bin_is_swapped` |
 | Caller must build request from own prompt+reply; tokens before range unchecked | documented requirement, point 2 of acceptance rule | `docs/verifying.md` "When to accept" #2 |
-| "Whatever uses the reply after the check gets exactly the prompt and reply tokens you put in the request file" | documented requirement — stated, not enforced by a mechanism | `docs/verifying.md` point 2 |
+| "Whatever uses the reply after the check gets exactly the prompt and reply tokens you put in the request file" | documented requirement; stated, not enforced by a mechanism | `docs/verifying.md` point 2 |
 | Stored-state mismatch on retry/resume | `load_served` rejects a stored reply whose prompt/options differ → error | `ask_and_check.py`; `test_resume_after_a_rejection_checks_again` |
 | End-token rule (early EOS, missing EOS, length-limit stop) | `breaks_end_token_rule` + checker `--end-token` | `ask_and_check.py`; `test_rejects_reply_that_breaks_the_end_token_rule`; README exit codes |
 | Verdict contract parsing (exit 0 alone insufficient; `result:` fields must match caller values) | `why_no_result` in client; README "Exit codes" program contract | `ask_and_check.py`; `test_exit_code_and_result_line_must_agree` |
@@ -33,7 +33,7 @@ test names of `test_check_proof.py`, `test_ask_and_check.py`.
 | Proof replay for identical request is valid (no freshness) | documented: "A valid proof verifies for anyone who holds the same request file, ID and configuration" | `docs/verifying.md` "What an accepted proof does not tell you" |
 | Small fixture has arbitrary tokens, no EOS semantics | documented | `examples/accepted-proof/README.md` |
 
-## What is NOT covered upstream — the actual consumer boundary
+## What is NOT covered upstream: the actual consumer boundary
 
 Upstream verifies proof↔request↔ID and *documents* that the consumer must get the
 request-file tokens, but ships no mechanism or test that binds the object a
@@ -63,4 +63,4 @@ RELEASED / WITHHELD / INCONCLUSIVE so timeout/error/kill can never release.
 
 Demonstrable delta over the strong baseline B: the post-check mutation case
 (shared-buffer architecture) and stale-verdict reuse across sessions. All other
-cases are already handled by B — the write-up must say so.
+cases are already handled by B; the write-up must say so.

@@ -6,7 +6,7 @@ Times NZDT.
 
 ## 2026-11-28, morning
 - Environment check: macOS 27.2.1 arm64, Apple clang 21, no g++, no GNU
-  coreutils/findutils — the pinned `verifier/build.sh` cannot run natively
+  coreutils/findutils; the pinned `verifier/build.sh` cannot run natively
   (`stat -c`, `find -uid`, `mv -fT`, `readlink -z` all GNU-only).
 - Docker Desktop already installed; daemon started. No cached image had
   g++ ≥13. Approved path: pull `gcc:14` (digest
@@ -49,7 +49,7 @@ Times NZDT.
   proved `[336, 473, 346, 199]`.
 - Median check 1,156 ms; peak child RSS 162,036 KB (wait4 `ru_maxrss`).
 
-## 2026-11-28 ~15:35–16:00, deliverables + push
+## 2026-11-28 ~15:35-16:00, deliverables + push
 - `MANIFEST.md`, `threat-model.md`, `upstream-coverage.md`, `WRITEUP.md`,
   `tests/test_results.py` (all expectations hold), `run_all.sh`, `README.md`.
 - Trimmed ~350 MB of per-case fixture copies out of `results/` (request bytes
@@ -58,7 +58,7 @@ Times NZDT.
   `github.com/karank2512/flashprove-consumer-repro` (30,958 files incl. the
   `repo/` content snapshot; upstream `.git` removed, pinned SHA in README).
 
-## 2026-11-28, evening — repo restructure (receipts-style)
+## 2026-11-28, evening: repo restructure (receipts-style)
 - Added `site/{writeup.md,meta.json,launch-post.md}`, `LICENSE` (MIT for the
   experiment's files; `repo/` stays upstream Apache-2.0), `AGENTS.md`,
   `docs/hero.svg`, `.gitignore`; rewrote `README.md` in hook-first style;

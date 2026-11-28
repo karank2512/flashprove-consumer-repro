@@ -12,10 +12,10 @@
 ## Host
 
 - macOS 27.2.1 (Darwin 27.2.0), arm64 (Mac14,7, Apple silicon), 8 cores, 8 GiB RAM.
-- Host has **no g++** (Apple clang 21.0.0 only) and **no GNU coreutils/findutils** —
+- Host has **no g++** (Apple clang 21.0.0 only) and **no GNU coreutils/findutils**;
   the pinned `verifier/build.sh` cannot run on the host (`stat -c`, `find -uid`,
   `readlink -z`, `mv -fT`, `mktemp -d --` are GNU-only). This is a documented build
-  prerequisite gap, worked around with the already-installed Docker Desktop below —
+  prerequisite gap, worked around with the already-installed Docker Desktop below;
   per user approval; nothing was installed on the host.
 - Docker Desktop client/server 28.3.3. Daemon VM: linux aarch64, 8 CPUs, ~4.1 GiB.
 
