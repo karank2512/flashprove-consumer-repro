@@ -65,3 +65,24 @@ Times NZDT.
   removed leftover `results/tmp` scratch dirs (untracked, regenerable).
 - Set repo description + topics via `gh repo edit`. Repo remains private
   pending review.
+
+## 2026-11-28 evening, post-review repair
+- Fixed the stale-row regression test (now checks every current row, requires a
+  passing real check for each release, exact counts, and a self-test that
+  corrupts rows), made M10 a real post-check mutation with a derived C tamper
+  flag, made packet reordering real, gated C on the terminal marker, and keyed
+  C's verdict cache on (session, request hash). Added cases H6 (cross-session and
+  same-session replay) and M12 (all tokens, no terminal marker). H5 no longer
+  shares a cache across policies.
+- Re-ran the full matrix in the same gcc:14 container with the same built
+  cp_verify: 82 runs, 23 cases, 74 real checker executions. Of the 72 original
+  rows, 14 changed: H3/A (arrival order), M10/A and M10/B-sb tamper flag (now
+  false, no guard), M4b/C (inconclusive by the terminal gate, no check run),
+  H5/B-sb and H5/C (cache_hit true to false; H5 no longer uses a cache) and the
+  session label on the eight M1 and M2 rows (s2 to s1, no effect). Everything
+  else is identical.
+- Median check 1,232 ms, peak child RSS 161,980 KB (wait4 `ru_maxrss`).
+- After the review fixes, the policy description string for C in
+  `results/case-results.json` was edited by hand to match the harness wording ("verdict
+  cache keyed on session+request hash"). No row data was touched and the matrix
+  was not re-run for that edit.

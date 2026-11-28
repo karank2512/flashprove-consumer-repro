@@ -66,5 +66,5 @@ commitment-assumed-rounds=49 record=1 … build=93afdaf5…`.
 
 - Verifier/checker calls run under `timeout` (300 s in the harness; 600 s cap
   used for the manual build/check). Container memory ~4.1 GiB; build needed ~1.6 GiB.
-- Peak child RSS observed across all checker runs: **162,036 KB** (method: per-child
+- Peak child RSS observed across all checker runs: **161,980 KB** (method: per-child
   `wait4` `rusage.ru_maxrss`, Linux KB).

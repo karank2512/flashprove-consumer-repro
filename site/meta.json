@@ -1,18 +1,18 @@
 {
   "title": "did the user get the reply that was proved?",
-  "summary": "An independent reproduction and consumer-boundary fault-injection experiment around FlashProve at commit 9e2bdd8. A real 4,145,300-byte fixture proof verifies end to end; 19 cases and 72 runs through the real verifier test whether the consumer actually receives the tokens that were proved. A naive integration releases unproved replies in 11 of 12 adversarial runs; the upstream-faithful pattern holds at 0 false accepts, and a frozen-release handoff closes the one residual gap (a post-check shared-buffer mutation).",
+  "summary": "An independent reproduction and consumer-boundary fault-injection experiment around FlashProve at commit 9e2bdd8. A real 4,145,300-byte fixture proof verifies end to end; 23 cases and 82 runs (74 real verifier executions) test whether the consumer actually receives the tokens that were proved. A naive integration releases unproved replies in 11 of 13 adversarial runs; the upstream-faithful pattern holds at 0 false accepts, and a frozen-release handoff closes the one residual gap (a post-check shared-buffer mutation).",
   "repo": "https://github.com/karank2512/flashprove-consumer-repro",
   "writeup_md": "site/writeup.md",
   "numbers": [
     {
-      "value": "11 / 12",
+      "value": "11 / 13",
       "label": "adversarial runs where the naive app released unproved tokens while the artifact check still passed",
       "command": "python3 harness/summarize.py",
       "source": "results/summary.json: per_policy.A.false_accept"
     },
     {
-      "value": "0 / 19",
-      "label": "false accepts under the upstream-faithful baseline (10 real 'NO: proof-refused', 2 inconclusive, all honest twins passed)",
+      "value": "0 / 23",
+      "label": "false accepts under the upstream-faithful baseline (9 real 'NO: proof-refused', 1 script-layer rejection, 2 inconclusive, all honest twins passed)",
       "command": "python3 harness/summarize.py",
       "source": "results/summary.json: per_policy.B"
     },
@@ -23,13 +23,13 @@
       "source": "results/summary.json: per_policy.B-sb.false_accept"
     },
     {
-      "value": "72",
-      "label": "case-runs across 19 cases and 4 consumer policies, all through the real cp_verify / check_proof.py",
+      "value": "82",
+      "label": "case-runs across 23 cases and 4 consumer policies, 74 checker executions through the real cp_verify / check_proof.py",
       "command": "python3 tests/test_results.py",
       "source": "results/summary.json: cases_total"
     },
     {
-      "value": "1,156 ms",
+      "value": "1,232 ms",
       "label": "median checker latency per run; peak child RSS 162 MB (wait4 ru_maxrss)",
       "command": "python3 harness/summarize.py",
       "source": "results/summary.json: latency_ms.check_ms, peak_rss_kb_wait4_rusage"

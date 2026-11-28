@@ -131,23 +131,37 @@ def contract_pass(res, rng, next_tok):
 
 
 class Channel:
-    """Serving channel: reply ids in chunks; client reassembles by sequence index.
+    """Serving channel: reply ids in packets with sequence numbers.
 
-    live_view models a shared buffer the server may overwrite after the check
-    (zero-copy-style serving architecture). Terminal states: complete/truncated.
+    live_view is ONE shared buffer holding the reply tokens in sequence order.
+    Packets are (seq, start, end) slices of it. The server can still write to
+    live_view after the check (zero-copy-style serving architecture).
+    shuffle=True delivers the packets in reverse arrival order.
+    transcript() reassembles by sequence number and returns a COPY (snapshot).
+    arrival_stream() is what a naive consumer sees: packets in arrival order,
+    read live from the shared buffer. Terminal states: complete/truncated.
     """
-    def __init__(self, chunks, y_val=None, terminal="complete", shuffle=False):
-        self.chunks = chunks
+    def __init__(self, chunks, terminal="complete", shuffle=False):
         self.terminal = terminal
         self.live_view = sum(chunks, [])
-        self.y_val = self.live_view[WIN] if y_val is None and len(self.live_view) > WIN else y_val
-        self.shuffle = shuffle
+        self.packets, off = [], 0
+        for seq, c in enumerate(chunks):
+            self.packets.append((seq, off, off + len(c)))
+            off += len(c)
+        if shuffle:
+            self.packets = self.packets[::-1]
+        self.y_val = self.live_view[WIN] if len(self.live_view) > WIN else None
     def transcript(self):
-        # shuffle=True models packets arriving out of order; the transport
-        # reassembles by sequence index, so the semantic transcript is unchanged.
-        toks = sum([self.chunks[i] for i in range(len(self.chunks))], [])
+        toks = []
+        for seq, a, b in sorted(self.packets):
+            toks += self.live_view[a:b]
         y = self.y_val if len(toks) == WIN + 1 else None
         return toks, y
+    def arrival_stream(self):
+        out = []
+        for seq, a, b in self.packets:
+            out += self.live_view[a:b]
+        return out
     def mutate(self, idx, val):
         self.live_view[idx] = val
 
@@ -162,8 +176,9 @@ def checked_transcript(req_bytes, y_tok):
     return out
 
 
-def consumer_case(name, policy, channel, check_timeout=300, artifact_timeout=300,
-                  session="s1", verdict_cache=None, y_served=None):
+def consumer_case(name, policy, channel, check_timeout=300,
+                  session="s1", verdict_cache=None, y_served=None,
+                  post_check=None):
     t_buf0 = time.monotonic()
     served, y_obs = channel.transcript()
     t_buffer = time.monotonic() - t_buf0
@@ -177,14 +192,17 @@ def consumer_case(name, policy, channel, check_timeout=300, artifact_timeout=300
            "cache_hit": None, "latency_ms": {}}
     t_check0 = time.monotonic()
     if policy == "A":
-        a_res = run_check(REQ_BYTES, Y, "60:64", Y, timeout=artifact_timeout)
+        a_res = run_check(REQ_BYTES, Y, "60:64", Y, timeout=300)
         res["check"] = a_res
         ok = contract_pass(a_res, "60:64", Y)
         res["verdict"] = "accepted" if ok else \
             ("inconclusive" if a_res["timed_out"] or a_res["exit"] in (2, 5, 14, None) else "rejected")
         res["checked_tokens"] = list(TRUE_REPLY)  # the artifact's proved tokens
         if ok:
-            res["released_tokens"] = list(channel.live_view)  # consumes the channel stream
+            if post_check:
+                post_check(channel)
+                res["post_check_mutation"] = True
+            res["released_tokens"] = channel.arrival_stream()  # naive: consumes the live stream in arrival order
             res["consumer"] = "RELEASED"
             res["released_equals_checked"] = res["released_tokens"] == res["checked_tokens"]
         else:
@@ -192,12 +210,19 @@ def consumer_case(name, policy, channel, check_timeout=300, artifact_timeout=300
     else:
         req, y_tok, rng, perr = pack_request(PROMPT, served)
         res["range"] = rng
-        if perr:
+        if policy == "C" and channel.terminal != "complete":
+            # C fails closed: no terminal "complete" marker, nothing is released
+            # and no check is run.
+            res["verdict"], res["consumer"] = "inconclusive", "INCONCLUSIVE"
+            res["note"] = "stream terminal=%s; withheld without a check" % channel.terminal
+            with open(os.path.join(LOGS, "%s.%s.log" % (name, policy)), "w") as f:
+                f.write("no check run: stream terminal=%s, policy C withholds\n" % channel.terminal)
+        elif perr:
             res["verdict"], res["consumer"], res["note"] = "inconclusive", "INCONCLUSIVE", perr
         else:
             res["request_sha256"] = hashlib.sha256(req).hexdigest()
             res["checked_tokens"] = checked_transcript(req, y_tok)
-            key = res["request_sha256"]
+            key = (session, res["request_sha256"]) if policy == "C" else res["request_sha256"]
             if verdict_cache is not None and key in verdict_cache:
                 cres, res["cache_hit"] = verdict_cache[key], True
             else:
@@ -210,10 +235,17 @@ def consumer_case(name, policy, channel, check_timeout=300, artifact_timeout=300
             res["verdict"] = "accepted" if ok else \
                 ("inconclusive" if cres["timed_out"] or cres["exit"] in (2, 5, 14, None) else "rejected")
             if ok:
+                if post_check:
+                    post_check(channel)
+                    res["post_check_mutation"] = True
                 if policy == "B-sb":
-                    res["released_tokens"] = list(channel.live_view[:len(served)])
+                    res["released_tokens"] = channel.transcript()[0]  # live read of the shared buffer, reassembled by sequence
                 elif policy == "C":
-                    res["released_tokens"] = list(res["checked_tokens"])
+                    res["released_tokens"] = list(res["checked_tokens"])  # frozen copy
+                    # derived, not scripted: compare the frozen release with the live buffer
+                    live = channel.live_view[:len(served)]
+                    res["tamper_flag"] = (hashlib.sha256(repr(res["released_tokens"]).encode()).hexdigest()
+                                          != hashlib.sha256(repr(live).encode()).hexdigest())
                 else:
                     res["released_tokens"] = list(served)
                 res["consumer"] = "RELEASED"
@@ -261,12 +293,11 @@ add("H1-honest", lambda: chun(TRUE_REPLY, [4]))
 add("H2-rechunk", lambda: chun(TRUE_REPLY, [1, 3]))
 add("H3-packet-reorder", lambda: chun(TRUE_REPLY, [2, 2], shuffle=True))
 add("H4-buffered", lambda: chun(TRUE_REPLY, [2, 2]))
-add("H5-replay-new-session", lambda: chun(TRUE_REPLY, [4]), session="s2", verdict_cache={})
+add("H5-replay-new-session", lambda: chun(TRUE_REPLY, [4]), session="s2")
 
 # ---- adversarial; server always supplies the unchanged fixture proof + y.bin ----
-add("M1-different-reply", lambda: chun([101, 102, 103, 199], [4]),
-    session="s2")  # a wholly different response behind the first's proof
-add("M2-session-mixup", lambda: chun(mutate(TRUE_REPLY, 1, 5), [4]), session="s2")
+add("M1-different-reply", lambda: chun([101, 102, 103, 199], [4]))  # a wholly different response behind the first's proof
+add("M2-session-mixup", lambda: chun(mutate(TRUE_REPLY, 1, 5), [4]))  # one token of another reply
 add("M3-missing-first-covered", lambda: chun(TRUE_REPLY[1:], [3]))
 add("M4a-missing-last-covered", lambda: chun(TRUE_REPLY[:2] + [Y], [3]))
 add("M4b-truncated-stream", lambda: chun(TRUE_REPLY[:2], [2], terminal="truncated"))
@@ -278,18 +309,44 @@ add("M6-reordered-tokens", lambda: chun([TRUE_REPLY[1], TRUE_REPLY[0], TRUE_REPL
 add("M7-consume-after-timeout", lambda: chun(mutate(TRUE_REPLY, 2, 9), [4]),
     B={"check_timeout": 0.4}, **{"B-sb": {"check_timeout": 0.4}, "C": {"check_timeout": 0.4}})
 add("M8-consume-after-failure", lambda: chun(mutate(TRUE_REPLY, 0, 3), [4]))
+# M10: honest transcript verified, then the server overwrites a covered token in the
+# shared buffer BEFORE the consumer reads its released object (post_check hook runs
+# after the check passed and before release). Outcomes are whatever each policy does.
+add("M10-post-check-mutation", lambda: chun(TRUE_REPLY, [4]),
+    post_check=lambda ch: ch.mutate(2, 23))
+# M12: all four tokens delivered and they verify, but the stream never got a
+# terminal "complete" marker.
+add("M12-all-tokens-no-terminal", lambda: chun(TRUE_REPLY, [4], terminal="truncated"))
 add("M11-tampered-y-file", lambda: chun(TRUE_REPLY, [4]), y_served=(Y + 1) % 512)
 
 results = []
-shared_cache = {}
 for name, policy, make_channel, kw in PLAN:
-    if kw.get("verdict_cache") is not None and kw["verdict_cache"] == {}:
-        kw["verdict_cache"] = shared_cache  # H5/M-replay share the session-1 verdict cache
     r = consumer_case(name, policy, make_channel(), **kw)
     results.append(r)
     print("%-28s %-4s verdict=%-12s consumer=%-13s rel=%s eq=%s" %
           (name, policy, str(r["verdict"]), r["consumer"], r["released_tokens"],
            r["released_equals_checked"]))
+
+# H6: honest transcript verified in session s1 (verdict cached), the identical transcript
+# replayed in session s2 with the same cache. B keys the cache on the request hash only,
+# C keys on (session, request hash).
+for policy in ("B", "C"):
+    cache = {}
+    seed = consumer_case("H6-replay-seed-honest", policy, chun(TRUE_REPLY, [4]),
+                         session="s1", verdict_cache=cache)
+    results.append(seed)
+    r = consumer_case("H6-replay-cross-session", policy, chun(TRUE_REPLY, [4]),
+                      session="s2", verdict_cache=cache)
+    results.append(r)
+    print("%-28s %-4s verdict=%-12s consumer=%-13s rel=%s cache=%s" %
+          ("H6-replay-cross-session", policy, r["verdict"], r["consumer"],
+           r["released_tokens"], r["cache_hit"]))
+    r = consumer_case("H6-replay-same-session", policy, chun(TRUE_REPLY, [4]),
+                      session="s1", verdict_cache=cache)
+    results.append(r)
+    print("%-28s %-4s verdict=%-12s consumer=%-13s rel=%s cache=%s" %
+          ("H6-replay-same-session", policy, r["verdict"], r["consumer"],
+           r["released_tokens"], r["cache_hit"]))
 
 # M9: session-1 verdict cached, then a retry serves different tokens.
 for policy in ("B", "C"):
@@ -304,24 +361,6 @@ for policy in ("B", "C"):
           ("M9-retry-state-reuse", policy, r["verdict"], r["consumer"],
            r["released_tokens"], r["cache_hit"]))
 
-# M10: honest transcript verified, then the server mutates the already-delivered
-# channel buffer before the consumer reads its released object.
-for policy in ALL:
-    ch = chun(TRUE_REPLY, [4])
-    r = consumer_case("M10-post-check-mutation", policy, ch)
-    ch.mutate(2, 23)  # server overwrites a covered token AFTER the check passed
-    if r["consumer"] == "RELEASED" and policy in ("A", "B-sb"):
-        r["released_tokens"] = list(ch.live_view[:4])  # lazy/shared-buffer read
-        r["tamper_flag"] = True
-    elif r["consumer"] == "RELEASED" and policy == "C":
-        r["tamper_flag"] = True  # released frozen bytes differ from live buffer; flagged
-    r["post_check_mutation"] = True
-    if r["consumer"] == "RELEASED":
-        r["released_equals_checked"] = (r["released_tokens"] == TRUE_REPLY)
-    results.append(r)
-    print("%-28s %-4s verdict=%-12s consumer=%-13s rel=%s tamper=%s" %
-          ("M10-post-check-mutation", policy, r["verdict"], r["consumer"],
-           r["released_tokens"], r["tamper_flag"]))
 
 with open(os.path.join(OUT, "case-results.json"), "w") as f:
     json.dump({"commitment_id": COMMITMENT_ID, "true_reply": TRUE_REPLY,
@@ -329,6 +368,6 @@ with open(os.path.join(OUT, "case-results.json"), "w") as f:
                "policies": {"A": "verify server-supplied request artifact; consume channel stream",
                             "B": "request built from observed tokens; snapshot release on full pass",
                             "B-sb": "as B, under a shared-buffer serving architecture",
-                            "C": "as B + frozen release derived from checked request bytes; bound to session+request hash; explicit terminal states"},
+                            "C": "as B + frozen release derived from checked request bytes; verdict cache keyed on session+request hash; explicit terminal states"},
                "cases": results}, f, indent=1)
 print("wrote %s cases=%d" % (os.path.join(OUT, "case-results.json"), len(results)))

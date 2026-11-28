@@ -28,7 +28,7 @@ the reply" there is a serving/application boundary this experiment probes.
 - May serve a proof bound to one request while streaming tokens of another
   (session mixup), or mutate an already-delivered reply object after the check
   where the serving architecture shares that buffer with the consumer (B-sb).
-- Cannot forge a proof for different request bytes: any change to the request
+- Cannot forge a proof for different request bytes: every tested change to the request
   file makes the real `cp_verify` print `NO:` (demonstrated, not assumed).
 
 **Not in scope:** client-machine compromise (an attacker who can write the
@@ -74,8 +74,8 @@ not change the semantic transcript: reassembly is by sequence index.
   Same check; different release-object mutability. Audited-architecture case.
 - **C, candidate extension (justified by upstream-coverage.md):** on a pass the
   consumer receives a frozen transcript sliced out of the *checked request
-  bytes* (positions r+1..e in-window + y when e==T), bound to
-  (session, SHA-256 of checked request bytes, parsed result fields), with
+  bytes* (positions r+1..e in-window + y when e==T), with a
+  verdict cache keyed on (session, SHA-256 of checked request bytes) and
   explicit terminal states RELEASED / WITHHELD / INCONCLUSIVE. No signature is
   added; nothing makes an operator-generated transcript true; the release only
   ever contains bytes the real verifier checked. A nonce may bind sessions at
@@ -86,8 +86,9 @@ not change the semantic transcript: reassembly is by sequence index.
 The fixture has arbitrary tokens and **no natural-language EOS**: terminal
 coverage is *fixture-declared* (`--end-token none`, 4-token reply including the
 next token 199). A truncated or missing stream is **incomplete**, never
-"verified-complete". Reordered *packets* reassembled by the transport are
-identical to the unshuffled transcript; reordered *semantic tokens* are a
+"verified-complete". Reordered *packets* are reassembled by sequence number in B, B-sb and C, so
+their transcript is identical to the unshuffled one; naive A reads arrival order; reordered *semantic tokens* are a
 different request and must reject. Full cryptographic proof replay of an
 identical request is valid by design (upstream documents no freshness); the
-session-level binding in C is application policy, not a proof property.
+session-level cache key in C is application policy, not a proof property. In C a
+stream without a terminal complete marker is withheld without running a check.

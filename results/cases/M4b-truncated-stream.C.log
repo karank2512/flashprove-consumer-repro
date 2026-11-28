@@ -1,6 +1,1 @@
-verifier: /work/repo/bin/cp_verify
-leaf file leaf/0.bin: found locally
-cp_verify: refused by the stage request: a nonce does not give the proof of work that its round asks for
-cp_verify: NO: proof-refused
-result: outcome=rejected
-check_proof: rejected: cp_verify printed NO: proof-refused
+no check run: stream terminal=truncated, policy C withholds
