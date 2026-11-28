@@ -1,0 +1,3 @@
+verifier: /work/repo/bin/cp_verify
+result: outcome=rejected
+check_proof: rejected: the response is about another next token than the 199 that you expect

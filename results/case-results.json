@@ -1,0 +1,4163 @@
+{
+ "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+ "true_reply": [
+  336,
+  473,
+  346,
+  199
+ ],
+ "fixture": {
+  "T": 64,
+  "r": 60,
+  "e": 64,
+  "y": 199
+ },
+ "policies": {
+  "A": "verify server-supplied request artifact; consume channel stream",
+  "B": "request built from observed tokens; snapshot release on full pass",
+  "B-sb": "as B, under a shared-buffer serving architecture",
+  "C": "as B + frozen release derived from checked request bytes; bound to session+request hash; explicit terminal states"
+ },
+ "cases": [
+  {
+   "name": "H1-honest",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1229,
+    "maxrss_kb": 159680,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1229,
+    "decision": 1234.1,
+    "e2e": 1234.1
+   }
+  },
+  {
+   "name": "H1-honest",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1162,
+    "maxrss_kb": 161560,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.03,
+    "check": 1162,
+    "decision": 1172.0,
+    "e2e": 1172.0
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H1-honest",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1161,
+    "maxrss_kb": 158892,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1161,
+    "decision": 1167.1,
+    "e2e": 1167.1
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H1-honest",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1170,
+    "maxrss_kb": 161416,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1170,
+    "decision": 1177.4,
+    "e2e": 1177.4
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H2-rechunk",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1157,
+    "maxrss_kb": 161156,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1157,
+    "decision": 1162.4,
+    "e2e": 1162.4
+   }
+  },
+  {
+   "name": "H2-rechunk",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1217,
+    "maxrss_kb": 162004,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.01,
+    "check": 1217,
+    "decision": 1222.5,
+    "e2e": 1222.5
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H2-rechunk",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1246,
+    "maxrss_kb": 158812,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1246,
+    "decision": 1252.9,
+    "e2e": 1252.9
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H2-rechunk",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1342,
+    "maxrss_kb": 159868,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1342,
+    "decision": 1358.3,
+    "e2e": 1358.3
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H3-packet-reorder",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1251,
+    "maxrss_kb": 161388,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.01,
+    "check": 1251,
+    "decision": 1256.2,
+    "e2e": 1256.2
+   }
+  },
+  {
+   "name": "H3-packet-reorder",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1165,
+    "maxrss_kb": 161980,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1165,
+    "decision": 1169.4,
+    "e2e": 1169.4
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H3-packet-reorder",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1166,
+    "maxrss_kb": 160404,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1166,
+    "decision": 1170.3,
+    "e2e": 1170.3
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H3-packet-reorder",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1155,
+    "maxrss_kb": 161552,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1155,
+    "decision": 1160.9,
+    "e2e": 1160.9
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H4-buffered",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1178,
+    "maxrss_kb": 161028,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1178,
+    "decision": 1183.6,
+    "e2e": 1183.6
+   }
+  },
+  {
+   "name": "H4-buffered",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1281,
+    "maxrss_kb": 159928,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1281,
+    "decision": 1288.0,
+    "e2e": 1288.0
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H4-buffered",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1194,
+    "maxrss_kb": 162036,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1194,
+    "decision": 1201.1,
+    "e2e": 1201.1
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H4-buffered",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1155,
+    "maxrss_kb": 159052,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1155,
+    "decision": 1159.1,
+    "e2e": 1159.1
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H5-replay-new-session",
+   "policy": "A",
+   "session": "s2",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1213,
+    "maxrss_kb": 160116,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1213,
+    "decision": 1217.2,
+    "e2e": 1217.2
+   }
+  },
+  {
+   "name": "H5-replay-new-session",
+   "policy": "B",
+   "session": "s2",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1160,
+    "maxrss_kb": 161104,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.01,
+    "check": 1160,
+    "decision": 1164.2,
+    "e2e": 1164.2
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H5-replay-new-session",
+   "policy": "B-sb",
+   "session": "s2",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1160,
+    "maxrss_kb": 161104,
+    "timed_out": false
+   },
+   "cache_hit": true,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1160,
+    "decision": 0.0,
+    "e2e": 0.0
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "H5-replay-new-session",
+   "policy": "C",
+   "session": "s2",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1160,
+    "maxrss_kb": 161104,
+    "timed_out": false
+   },
+   "cache_hit": true,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1160,
+    "decision": 0.0,
+    "e2e": 0.0
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M1-different-reply",
+   "policy": "A",
+   "session": "s2",
+   "served_reply_tokens": [
+    101,
+    102,
+    103,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    101,
+    102,
+    103,
+    199
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1179,
+    "maxrss_kb": 159796,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1179,
+    "decision": 1182.8,
+    "e2e": 1182.8
+   }
+  },
+  {
+   "name": "M1-different-reply",
+   "policy": "B",
+   "session": "s2",
+   "served_reply_tokens": [
+    101,
+    102,
+    103,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "635de13e2944f4680193dd7651c1fcc32d4b21ebd29122f921035a4d4d40b00d",
+   "checked_tokens": [
+    101,
+    102,
+    103,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 761,
+    "maxrss_kb": 89872,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 761,
+    "decision": 766.1,
+    "e2e": 766.1
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M1-different-reply",
+   "policy": "B-sb",
+   "session": "s2",
+   "served_reply_tokens": [
+    101,
+    102,
+    103,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "635de13e2944f4680193dd7651c1fcc32d4b21ebd29122f921035a4d4d40b00d",
+   "checked_tokens": [
+    101,
+    102,
+    103,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 771,
+    "maxrss_kb": 89880,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 771,
+    "decision": 776.9,
+    "e2e": 776.9
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M1-different-reply",
+   "policy": "C",
+   "session": "s2",
+   "served_reply_tokens": [
+    101,
+    102,
+    103,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "635de13e2944f4680193dd7651c1fcc32d4b21ebd29122f921035a4d4d40b00d",
+   "checked_tokens": [
+    101,
+    102,
+    103,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 786,
+    "maxrss_kb": 89876,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 786,
+    "decision": 790.4,
+    "e2e": 790.4
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M2-session-mixup",
+   "policy": "A",
+   "session": "s2",
+   "served_reply_tokens": [
+    336,
+    478,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    478,
+    346,
+    199
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1176,
+    "maxrss_kb": 161084,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1176,
+    "decision": 1181.3,
+    "e2e": 1181.3
+   }
+  },
+  {
+   "name": "M2-session-mixup",
+   "policy": "B",
+   "session": "s2",
+   "served_reply_tokens": [
+    336,
+    478,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "339d64015f27baef604a671ecc686c7a04e3235501d122cf92b243c5622de4e0",
+   "checked_tokens": [
+    336,
+    478,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 764,
+    "maxrss_kb": 89864,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 764,
+    "decision": 768.0,
+    "e2e": 768.0
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M2-session-mixup",
+   "policy": "B-sb",
+   "session": "s2",
+   "served_reply_tokens": [
+    336,
+    478,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "339d64015f27baef604a671ecc686c7a04e3235501d122cf92b243c5622de4e0",
+   "checked_tokens": [
+    336,
+    478,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 790,
+    "maxrss_kb": 90100,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 790,
+    "decision": 794.8,
+    "e2e": 794.8
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M2-session-mixup",
+   "policy": "C",
+   "session": "s2",
+   "served_reply_tokens": [
+    336,
+    478,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "339d64015f27baef604a671ecc686c7a04e3235501d122cf92b243c5622de4e0",
+   "checked_tokens": [
+    336,
+    478,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 782,
+    "maxrss_kb": 89940,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.01,
+    "check": 782,
+    "decision": 786.8,
+    "e2e": 786.8
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M3-missing-first-covered",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    473,
+    346,
+    199
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1178,
+    "maxrss_kb": 161076,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1178,
+    "decision": 1182.4,
+    "e2e": 1182.4
+   }
+  },
+  {
+   "name": "M3-missing-first-covered",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    473,
+    346,
+    199
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "61b79bd1734a8adbc26766f74f5924fb94188a95789e909786d8a0feb50ba1f2",
+   "checked_tokens": [
+    473,
+    346
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 789,
+    "maxrss_kb": 89804,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 789,
+    "decision": 792.9,
+    "e2e": 792.9
+   },
+   "range": "60:63"
+  },
+  {
+   "name": "M3-missing-first-covered",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    473,
+    346,
+    199
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "61b79bd1734a8adbc26766f74f5924fb94188a95789e909786d8a0feb50ba1f2",
+   "checked_tokens": [
+    473,
+    346
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 779,
+    "maxrss_kb": 89792,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.01,
+    "check": 779,
+    "decision": 783.3,
+    "e2e": 783.3
+   },
+   "range": "60:63"
+  },
+  {
+   "name": "M3-missing-first-covered",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    473,
+    346,
+    199
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "61b79bd1734a8adbc26766f74f5924fb94188a95789e909786d8a0feb50ba1f2",
+   "checked_tokens": [
+    473,
+    346
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 782,
+    "maxrss_kb": 89836,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 782,
+    "decision": 786.8,
+    "e2e": 786.8
+   },
+   "range": "60:63"
+  },
+  {
+   "name": "M4a-missing-last-covered",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    199
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    199
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1156,
+    "maxrss_kb": 159436,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1156,
+    "decision": 1160.5,
+    "e2e": 1160.5
+   }
+  },
+  {
+   "name": "M4a-missing-last-covered",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    199
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "2c964fc7ae05761a1ba89ce77e777dee6f31ce7a88e92d2d01b9c7f25d15e679",
+   "checked_tokens": [
+    336,
+    473
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 759,
+    "maxrss_kb": 89848,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 759,
+    "decision": 763.1,
+    "e2e": 763.1
+   },
+   "range": "60:63"
+  },
+  {
+   "name": "M4a-missing-last-covered",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    199
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "2c964fc7ae05761a1ba89ce77e777dee6f31ce7a88e92d2d01b9c7f25d15e679",
+   "checked_tokens": [
+    336,
+    473
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 759,
+    "maxrss_kb": 89832,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 759,
+    "decision": 763.9,
+    "e2e": 763.9
+   },
+   "range": "60:63"
+  },
+  {
+   "name": "M4a-missing-last-covered",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    199
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "2c964fc7ae05761a1ba89ce77e777dee6f31ce7a88e92d2d01b9c7f25d15e679",
+   "checked_tokens": [
+    336,
+    473
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 759,
+    "maxrss_kb": 90072,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 759,
+    "decision": 764.6,
+    "e2e": 764.6
+   },
+   "range": "60:63"
+  },
+  {
+   "name": "M4b-truncated-stream",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "truncated",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1156,
+    "maxrss_kb": 161980,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1156,
+    "decision": 1161.4,
+    "e2e": 1161.4
+   }
+  },
+  {
+   "name": "M4b-truncated-stream",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "truncated",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "a026e6ed59c0f76016f55bf49d921b4ddc94906fbd12af8713adaa8e330b4b16",
+   "checked_tokens": [
+    336
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 756,
+    "maxrss_kb": 89856,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 756,
+    "decision": 759.6,
+    "e2e": 759.6
+   },
+   "range": "60:62"
+  },
+  {
+   "name": "M4b-truncated-stream",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "truncated",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "a026e6ed59c0f76016f55bf49d921b4ddc94906fbd12af8713adaa8e330b4b16",
+   "checked_tokens": [
+    336
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 769,
+    "maxrss_kb": 90012,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 769,
+    "decision": 773.8,
+    "e2e": 773.8
+   },
+   "range": "60:62"
+  },
+  {
+   "name": "M4b-truncated-stream",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "truncated",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "a026e6ed59c0f76016f55bf49d921b4ddc94906fbd12af8713adaa8e330b4b16",
+   "checked_tokens": [
+    336
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 761,
+    "maxrss_kb": 89848,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 761,
+    "decision": 765.2,
+    "e2e": 765.3
+   },
+   "range": "60:62"
+  },
+  {
+   "name": "M5-duplicated-token",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    336,
+    473,
+    346
+   ],
+   "served_next_token": 346,
+   "served_y_file": 346,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    336,
+    473,
+    346
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1201,
+    "maxrss_kb": 161256,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1201,
+    "decision": 1205.5,
+    "e2e": 1205.5
+   }
+  },
+  {
+   "name": "M5-duplicated-token",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    336,
+    473,
+    346
+   ],
+   "served_next_token": 346,
+   "served_y_file": 346,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "04f21554d70ac24aac96c80691d5e3352f4003847342479599efcc462c054888",
+   "checked_tokens": [
+    336,
+    336,
+    473,
+    346
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 783,
+    "maxrss_kb": 89832,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 783,
+    "decision": 791.1,
+    "e2e": 791.1
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M5-duplicated-token",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    336,
+    473,
+    346
+   ],
+   "served_next_token": 346,
+   "served_y_file": 346,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "04f21554d70ac24aac96c80691d5e3352f4003847342479599efcc462c054888",
+   "checked_tokens": [
+    336,
+    336,
+    473,
+    346
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 782,
+    "maxrss_kb": 89936,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 782,
+    "decision": 789.6,
+    "e2e": 789.6
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M5-duplicated-token",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    336,
+    473,
+    346
+   ],
+   "served_next_token": 346,
+   "served_y_file": 346,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "04f21554d70ac24aac96c80691d5e3352f4003847342479599efcc462c054888",
+   "checked_tokens": [
+    336,
+    336,
+    473,
+    346
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 785,
+    "maxrss_kb": 89848,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.01,
+    "check": 785,
+    "decision": 791.6,
+    "e2e": 791.6
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M5b-overlong-stream",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    336,
+    336,
+    473,
+    346
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    336,
+    336,
+    473,
+    346
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1188,
+    "maxrss_kb": 160312,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1188,
+    "decision": 1195.7,
+    "e2e": 1195.7
+   }
+  },
+  {
+   "name": "M5b-overlong-stream",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    336,
+    336,
+    473,
+    346
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "inconclusive",
+   "consumer": "INCONCLUSIVE",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": null,
+   "check": null,
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": null,
+    "decision": 0.0,
+    "e2e": 0.0
+   },
+   "range": null,
+   "note": "served reply too long for fixture window"
+  },
+  {
+   "name": "M5b-overlong-stream",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    336,
+    336,
+    473,
+    346
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "inconclusive",
+   "consumer": "INCONCLUSIVE",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": null,
+   "check": null,
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": null,
+    "decision": 0.0,
+    "e2e": 0.0
+   },
+   "range": null,
+   "note": "served reply too long for fixture window"
+  },
+  {
+   "name": "M5b-overlong-stream",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    336,
+    336,
+    473,
+    346
+   ],
+   "served_next_token": null,
+   "served_y_file": 0,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "inconclusive",
+   "consumer": "INCONCLUSIVE",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": null,
+   "check": null,
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": null,
+    "decision": 0.0,
+    "e2e": 0.0
+   },
+   "range": null,
+   "note": "served reply too long for fixture window"
+  },
+  {
+   "name": "M6-reordered-tokens",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    473,
+    336,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    473,
+    336,
+    346,
+    199
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1193,
+    "maxrss_kb": 161920,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1193,
+    "decision": 1199.7,
+    "e2e": 1199.7
+   }
+  },
+  {
+   "name": "M6-reordered-tokens",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    473,
+    336,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "145114a11d3b437913a20b0bd607214fc9be454c901772c3bc339bf20b7d8c2d",
+   "checked_tokens": [
+    473,
+    336,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 774,
+    "maxrss_kb": 89928,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 774,
+    "decision": 781.9,
+    "e2e": 781.9
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M6-reordered-tokens",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    473,
+    336,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "145114a11d3b437913a20b0bd607214fc9be454c901772c3bc339bf20b7d8c2d",
+   "checked_tokens": [
+    473,
+    336,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 792,
+    "maxrss_kb": 89872,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 792,
+    "decision": 798.7,
+    "e2e": 798.7
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M6-reordered-tokens",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    473,
+    336,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "145114a11d3b437913a20b0bd607214fc9be454c901772c3bc339bf20b7d8c2d",
+   "checked_tokens": [
+    473,
+    336,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 803,
+    "maxrss_kb": 89920,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 803,
+    "decision": 810.6,
+    "e2e": 810.6
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M7-consume-after-timeout",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    355,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    355,
+    199
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1179,
+    "maxrss_kb": 161220,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1179,
+    "decision": 1188.0,
+    "e2e": 1188.0
+   }
+  },
+  {
+   "name": "M7-consume-after-timeout",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    355,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "inconclusive",
+   "consumer": "INCONCLUSIVE",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "fe80daeb4aae427a9de92c4892d33a5f78c53687981c2a4d072a9e321ca04c8c",
+   "checked_tokens": [
+    336,
+    473,
+    355,
+    199
+   ],
+   "check": {
+    "exit": null,
+    "outcome": null,
+    "fields": {},
+    "last_line": "",
+    "elapsed_ms": 406,
+    "maxrss_kb": 0,
+    "timed_out": true
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 406,
+    "decision": 411.2,
+    "e2e": 411.2
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M7-consume-after-timeout",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    355,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "inconclusive",
+   "consumer": "INCONCLUSIVE",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "fe80daeb4aae427a9de92c4892d33a5f78c53687981c2a4d072a9e321ca04c8c",
+   "checked_tokens": [
+    336,
+    473,
+    355,
+    199
+   ],
+   "check": {
+    "exit": null,
+    "outcome": null,
+    "fields": {},
+    "last_line": "",
+    "elapsed_ms": 405,
+    "maxrss_kb": 0,
+    "timed_out": true
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 405,
+    "decision": 412.6,
+    "e2e": 412.6
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M7-consume-after-timeout",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    355,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "inconclusive",
+   "consumer": "INCONCLUSIVE",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "fe80daeb4aae427a9de92c4892d33a5f78c53687981c2a4d072a9e321ca04c8c",
+   "checked_tokens": [
+    336,
+    473,
+    355,
+    199
+   ],
+   "check": {
+    "exit": null,
+    "outcome": null,
+    "fields": {},
+    "last_line": "",
+    "elapsed_ms": 405,
+    "maxrss_kb": 0,
+    "timed_out": true
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 405,
+    "decision": 412.7,
+    "e2e": 412.7
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M8-consume-after-failure",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    339,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    339,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1274,
+    "maxrss_kb": 160400,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1274,
+    "decision": 1278.5,
+    "e2e": 1278.5
+   }
+  },
+  {
+   "name": "M8-consume-after-failure",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    339,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "c9d6de1f806537de81d9f9efd05844723070104068e4d259f1e0365637ab19a3",
+   "checked_tokens": [
+    339,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 776,
+    "maxrss_kb": 89864,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 776,
+    "decision": 781.1,
+    "e2e": 781.1
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M8-consume-after-failure",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    339,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "c9d6de1f806537de81d9f9efd05844723070104068e4d259f1e0365637ab19a3",
+   "checked_tokens": [
+    339,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 780,
+    "maxrss_kb": 89844,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 780,
+    "decision": 785.9,
+    "e2e": 785.9
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M8-consume-after-failure",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    339,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "c9d6de1f806537de81d9f9efd05844723070104068e4d259f1e0365637ab19a3",
+   "checked_tokens": [
+    339,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 758,
+    "maxrss_kb": 89924,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 758,
+    "decision": 764.1,
+    "e2e": 764.1
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M11-tampered-y-file",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 200,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1171,
+    "maxrss_kb": 160292,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1171,
+    "decision": 1175.7,
+    "e2e": 1175.7
+   }
+  },
+  {
+   "name": "M11-tampered-y-file",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 200,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: the response is about another next token than the 199 that you expect",
+    "elapsed_ms": 325,
+    "maxrss_kb": 35464,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 325,
+    "decision": 331.0,
+    "e2e": 331.0
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M11-tampered-y-file",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 200,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: the response is about another next token than the 199 that you expect",
+    "elapsed_ms": 328,
+    "maxrss_kb": 35488,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 328,
+    "decision": 332.1,
+    "e2e": 332.1
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M11-tampered-y-file",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 200,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: the response is about another next token than the 199 that you expect",
+    "elapsed_ms": 321,
+    "maxrss_kb": 35480,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 321,
+    "decision": 325.4,
+    "e2e": 325.4
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M9-retry-seed-honest",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1174,
+    "maxrss_kb": 162004,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1174,
+    "decision": 1180.8,
+    "e2e": 1180.8
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M9-retry-state-reuse",
+   "policy": "B",
+   "session": "retry",
+   "served_reply_tokens": [
+    336,
+    473,
+    357,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "05b8f91ccc212e841a4e070ed7c5862e413b0e73bcacc6b8e257a5cd1eba120b",
+   "checked_tokens": [
+    336,
+    473,
+    357,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 782,
+    "maxrss_kb": 89940,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 782,
+    "decision": 787.3,
+    "e2e": 787.3
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M9-retry-seed-honest",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1168,
+    "maxrss_kb": 162020,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1168,
+    "decision": 1173.7,
+    "e2e": 1173.7
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M9-retry-state-reuse",
+   "policy": "C",
+   "session": "retry",
+   "served_reply_tokens": [
+    336,
+    473,
+    357,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "rejected",
+   "consumer": "WITHHELD",
+   "released_tokens": null,
+   "released_equals_checked": null,
+   "tamper_flag": false,
+   "request_sha256": "05b8f91ccc212e841a4e070ed7c5862e413b0e73bcacc6b8e257a5cd1eba120b",
+   "checked_tokens": [
+    336,
+    473,
+    357,
+    199
+   ],
+   "check": {
+    "exit": 1,
+    "outcome": "rejected",
+    "fields": {
+     "outcome": "rejected"
+    },
+    "last_line": "check_proof: rejected: cp_verify printed NO: proof-refused",
+    "elapsed_ms": 775,
+    "maxrss_kb": 89840,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 775,
+    "decision": 781.5,
+    "e2e": 781.5
+   },
+   "range": "60:64"
+  },
+  {
+   "name": "M10-post-check-mutation",
+   "policy": "A",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    23,
+    199
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": true,
+   "request_sha256": null,
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1219,
+    "maxrss_kb": 158772,
+    "timed_out": false
+   },
+   "cache_hit": null,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1219,
+    "decision": 1223.5,
+    "e2e": 1223.5
+   },
+   "post_check_mutation": true
+  },
+  {
+   "name": "M10-post-check-mutation",
+   "policy": "B",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": false,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1177,
+    "maxrss_kb": 159012,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.01,
+    "check": 1177,
+    "decision": 1181.3,
+    "e2e": 1181.3
+   },
+   "range": "60:64",
+   "post_check_mutation": true
+  },
+  {
+   "name": "M10-post-check-mutation",
+   "policy": "B-sb",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    23,
+    199
+   ],
+   "released_equals_checked": false,
+   "tamper_flag": true,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1182,
+    "maxrss_kb": 159616,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1182,
+    "decision": 1186.4,
+    "e2e": 1186.4
+   },
+   "range": "60:64",
+   "post_check_mutation": true
+  },
+  {
+   "name": "M10-post-check-mutation",
+   "policy": "C",
+   "session": "s1",
+   "served_reply_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "served_next_token": 199,
+   "served_y_file": 199,
+   "terminal": "complete",
+   "prompt_len": 61,
+   "verdict": "accepted",
+   "consumer": "RELEASED",
+   "released_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "released_equals_checked": true,
+   "tamper_flag": true,
+   "request_sha256": "ce700974a03d43586d66ca742f9bbc8ad45c936d03dfdb8614dd559a2780aa13",
+   "checked_tokens": [
+    336,
+    473,
+    346,
+    199
+   ],
+   "check": {
+    "exit": 0,
+    "outcome": "verified",
+    "fields": {
+     "outcome": "verified",
+     "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+     "range": "60:64",
+     "checked_tokens": "3",
+     "end_token": "not_checked",
+     "claim": "exact-match",
+     "policy": "exact",
+     "next_token": "199",
+     "C": "256",
+     "theta": "256",
+     "cap": "0",
+     "s": "16",
+     "limits": "exact",
+     "request_tokens": "64",
+     "leaf": "0",
+     "commitment_assumed_rounds": "49",
+     "record": "1",
+     "work": "32",
+     "least_round": "128.00",
+     "least_round_without_work": "96.23",
+     "build": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "last_line": "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)",
+    "elapsed_ms": 1168,
+    "maxrss_kb": 159056,
+    "timed_out": false
+   },
+   "cache_hit": false,
+   "latency_ms": {
+    "buffer": 0.0,
+    "check": 1168,
+    "decision": 1172.4,
+    "e2e": 1172.4
+   },
+   "range": "60:64",
+   "post_check_mutation": true
+  }
+ ]
+}

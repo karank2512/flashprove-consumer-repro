@@ -1,0 +1,28 @@
+BUILD START 2026-11-28T02:12:52Z
+build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595 dw=8
+compiling cp_verify.cpp: one compiler call of one to two minutes, which prints nothing while it runs
+In file included from ../../blocks/frame/files.h:28,
+                 from ../../blocks/frame/configure.h:22,
+                 from ../../blocks/frame/check.h:31,
+                 from cp_verify.cpp:79:
+../../blocks/frame/lin_frame.h: In function 'blk::LinSized blk::lin_sized(const Setting&, const LinLines&, const TableSize&, Codes&)':
+../../blocks/frame/lin_frame.h:176:151: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                                                                                                                                       ^
+../../blocks/frame/lin_frame.h:176:49: note: the temporary was destroyed at the end of the full expression 'std::make_pair<blk::TestSizes*, bool&>((& x.blk::LinSized::folded), folded_serves)'
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                   ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+../../blocks/frame/lin_frame.h:176:151: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                                                                                                                                       ^
+../../blocks/frame/lin_frame.h:176:91: note: the temporary was destroyed at the end of the full expression 'std::make_pair<blk::TestSizes*, bool&>((& x.blk::LinSized::omega), omega_serves)'
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                                                             ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+../../blocks/frame/lin_frame.h:176:151: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                                                                                                                                       ^
+../../blocks/frame/lin_frame.h:176:131: note: the temporary was destroyed at the end of the full expression 'std::make_pair<blk::TestSizes*, bool&>((& x.blk::LinSized::own), own_serves)'
+  176 |   for (const auto &[t, serves] : {std::make_pair(&x.folded, folded_serves), std::make_pair(&x.omega, omega_serves), std::make_pair(&x.own, own_serves)})
+      |                                                                                                                     ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+THE VERIFIER IS BUILT: /work/repo/bin/cp_verify
+BUILD END 2026-11-28T02:13:47Z elapsed=55s exit=0
