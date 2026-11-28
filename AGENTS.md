@@ -12,7 +12,7 @@ bash run_all.sh
 
 Needs Docker (or any docker daemon) + a one-time `docker pull gcc:14`. Runs as a
 non-root uid in an ephemeral container; host untouched. ~5 min. Afterwards:
-`python3 tests/test_results.py` checks every expectation over the matrix.
+`python3 tests/test_results.py` checks the recorded expectations over the matrix.
 
 ## Hard rules
 

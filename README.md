@@ -1,6 +1,6 @@
 # flashprove-consumer-repro
 
-**The proof verified. The user still read a different reply, 11 times out of 12.**
+**The proof verified. The user still read a different reply, 11 times out of 13.**
 
 ![Case M10: the naive consumer releases a mutated token while cp_verify says YES](docs/hero.svg)
 
@@ -24,30 +24,30 @@ bash run_all.sh             # ~5 minutes
 
 The script verifies the fixture checksums, builds `cp_verify` from the pinned upstream source in an
 ephemeral container (non-root uid, host untouched), runs the honest verifier pass, executes the
-72-run case matrix through the real checker, and regenerates `results/summary.json`.
-`python3 tests/test_results.py` then checks every expectation over the recorded matrix.
+82-run case matrix through the real checker, and regenerates `results/summary.json`.
+`python3 tests/test_results.py` then checks the recorded expectations over the matrix, including a self-test that corrupts rows and requires the checks to fail.
 
 ## What I found
 
-19 cases, 72 runs. Honest traffic (rechunking, packet reassembly, buffering, retry) ran beside an
-adversarial twin each time: substitution, session mixup, missing/duplicated/reordered tokens,
-consume-after-timeout, stale retry state, post-check buffer mutation.
+23 cases, 82 runs. Honest traffic (rechunking, packet reassembly, buffering, retry) ran beside an
+adversarial twin each time: substitution, a token swapped in from another reply, missing/duplicated/reordered tokens,
+consume-after-timeout, stale retry state, cross-session replay, missing terminal marker, post-check buffer mutation.
 
 | | Result |
 |---|---|
-| Naive app (verify server artifact, consume channel stream): adversarial runs releasing unproved tokens | **11 / 12** |
-| Upstream-faithful baseline (request built from observed tokens, release on verified verdict): false accepts | **0 / 19** |
-| Real `NO: proof-refused` rejections under the baseline | 10 (+2 inconclusive, both withheld) |
+| Naive app (verify server artifact, consume channel stream): adversarial runs releasing unproved tokens | **11 / 13** |
+| Upstream-faithful baseline (request built from observed tokens, release on verified verdict): false accepts | **0 / 23** |
+| Real `NO: proof-refused` rejections under the baseline | 9 (+1 script-layer rejection, M11, and 2 inconclusive, both withheld) |
 | Shared-buffer variant: false accepts | 1 (the post-check mutation) |
-| Frozen release from checked bytes: false accepts | 0 (tamper flagged) |
-| Honest twins | all released the proved `[336, 473, 346, 199]` |
-| Median checker latency / peak child RSS | 1,156 ms / ~162 MB |
+| Frozen release from checked bytes: false accepts | 0 (tamper flag derived by comparing the frozen release with the live buffer) |
+| Honest twins | all released the proved `[336, 473, 346, 199]`, except H3 under naive A (arrival order) |
+| Median checker latency / peak child RSS | 1,232 ms / ~162 MB |
 
 A `YES` is about bytes, not about what you render. The naive failure needed no broken cryptography;
 the checked bytes and the rendered bytes were simply different objects. The upstream pattern closed
 every tested gap except one: if the "verified reply" is a live view into memory the serving side can
 still write, a post-check mutation slips between check and render. Releasing a frozen snapshot of the
-checked bytes closes that, and flags the tamper.
+checked bytes closes that, and the comparison against the live buffer flags the tamper.
 
 ## Layout
 
@@ -65,6 +65,8 @@ checked bytes closes that, and flags the tamper.
   `WRITEUP.md`: the measured write-up · `RUNLOG.md`: the lane log
 
 ## Limits
+
+All cases are fixed scripted inputs, and the M10 mutation is a synchronous hook called between check and release, not a concurrent race.
 
 Fixture tokens are arbitrary integers; the experiment proves fixture-range completion, not natural
 EOS. Everything ran on a laptop against a local harness: no live endpoint, no provider traffic, no

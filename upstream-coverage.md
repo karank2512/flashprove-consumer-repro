@@ -57,8 +57,8 @@ downstream consumer finally receives to the bytes that were checked:
 
 C: a release gate that (a) releases a frozen transcript object derived from the
 *checked request bytes* (positions r+1..e in-window + y when e==T), not re-read
-from the serving channel; (b) binds the release to (session id, request
-SHA-256, parsed result fields); (c) exposes explicit terminal states
+from the serving channel; (b) keys its verdict cache on (session id, request
+SHA-256); (c) exposes explicit terminal states
 RELEASED / WITHHELD / INCONCLUSIVE so timeout/error/kill can never release.
 
 Demonstrable delta over the strong baseline B: the post-check mutation case
